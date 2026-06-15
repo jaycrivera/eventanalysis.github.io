@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Rudder | BFSI Singapore 2026 Event Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ar-navy-900:#013E75; --ar-navy:#024F94; --ar-navy-500:#105FAA;
+  --ar-blue:#2078C8; --ar-teal:#40C8C0; --ar-teal-deep:#1B9C95; --ar-cyan:#68F0E8;
+  --ar-tint-100:#EEF3F8; --ar-tint-200:#DCE7F0; --ar-ink:#0E2436; --ar-ink-soft:#4A5A6A; --ar-white:#FFFFFF;
+  --ar-invest:#1E9E63; --ar-consider:#E0A100; --ar-pass:#D24545; --ar-strategic:#6B4FBB;
+  --ar-radius:14px; --ar-shadow:0 6px 20px rgba(2,79,148,.10);
+  --ar-font-head:'Poppins','Montserrat','Segoe UI',system-ui,sans-serif;
+  --ar-font-body:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ar-tint-100);color:var(--ar-ink);font-family:var(--ar-font-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 64px}
+h1,h2,h3,h4{font-family:var(--ar-font-head);margin:0}
+.ar-logo{font-family:var(--ar-font-head);font-weight:800;letter-spacing:.6px}
+.ar-logo--light{color:#fff}.ar-logo--dark{color:var(--ar-navy)}.ar-e{color:var(--ar-teal)}
+
+/* Masthead */
+.masthead{position:relative;overflow:hidden;background:linear-gradient(120deg,#013E75 0%,#024F94 55%,#105FAA 100%);color:#fff;padding:30px 0 38px}
+.masthead .wrap{padding-bottom:0}
+.masthead .wave{position:absolute;right:-60px;bottom:-90px;width:520px;height:260px;background:rgba(64,200,192,.12);transform:skewY(-8deg);border-radius:60px}
+.masthead .wave2{position:absolute;right:120px;top:-70px;width:360px;height:200px;background:rgba(104,240,232,.08);transform:skewY(10deg);border-radius:50px}
+.mast-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;font-size:13px}
+.mast-tag{color:var(--ar-cyan);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:11px}
+.mast-title{position:relative;z-index:2;margin-top:22px;font-size:34px;font-weight:800;line-height:1.1}
+.mast-sub{position:relative;z-index:2;margin-top:8px;color:var(--ar-cyan);font-weight:600;font-size:15px;font-family:var(--ar-font-head)}
+.mast-meta{position:relative;z-index:2;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.mast-meta span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:500}
+
+/* Cards & layout */
+.section{margin-top:30px}
+.eyebrow{font-family:var(--ar-font-head);text-transform:uppercase;letter-spacing:1.4px;font-size:12px;font-weight:700;color:var(--ar-navy);display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:26px;height:3px;background:var(--ar-teal);border-radius:2px}
+.sec-title{font-size:22px;font-weight:700;color:var(--ar-navy);margin:8px 0 14px}
+.card{background:#fff;border:1px solid var(--ar-tint-200);border-radius:var(--ar-radius);box-shadow:var(--ar-shadow);padding:22px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:880px){.g2,.g3,.g4{grid-template-columns:repeat(2,1fr)}.mast-title{font-size:27px}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* Decision hero */
+.decision{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+@media(max-width:680px){.decision{grid-template-columns:1fr}}
+.badge-big{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:170px;padding:22px 26px;border-radius:18px;color:#fff;text-align:center}
+.badge-big .lab{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.92;font-weight:600}
+.badge-big .val{font-family:var(--ar-font-head);font-weight:800;font-size:30px;margin-top:2px}
+.badge-big .score{margin-top:10px;font-size:13px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-weight:600}
+.bg-consider{background:linear-gradient(135deg,#E0A100,#c98e00)}
+.rationale{font-size:15.5px;color:var(--ar-ink)}
+.rationale strong{color:var(--ar-navy)}
+.conf-pill{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--ar-navy);background:var(--ar-tint-100);border:1px solid var(--ar-tint-200);padding:5px 12px;border-radius:999px}
+
+/* KPI tiles */
+.kpi{background:#fff;border:1px solid var(--ar-tint-200);border-radius:var(--ar-radius);box-shadow:var(--ar-shadow);padding:16px 18px;position:relative}
+.kpi::before{content:"";position:absolute;top:0;left:18px;right:18px;height:3px;background:var(--ar-teal);border-radius:2px}
+.kpi .num{font-family:var(--ar-font-head);font-weight:800;font-size:30px;color:var(--ar-navy);line-height:1;margin-top:6px}
+.kpi .lab{font-size:12.5px;color:var(--ar-ink-soft);margin-top:7px;font-weight:500}
+
+/* Scorebars */
+.score-row{display:grid;grid-template-columns:200px 52px 1fr;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--ar-tint-200)}
+.score-row:last-child{border-bottom:0}
+.score-row .f{font-weight:600;font-size:13.5px}
+.score-row .f small{display:block;color:var(--ar-ink-soft);font-weight:500;font-size:11.5px}
+.score-row .s{font-family:var(--ar-font-head);font-weight:700;color:var(--ar-navy);font-size:15px;text-align:right}
+.track{height:13px;background:var(--ar-tint-200);border-radius:999px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#024F94,#40C8C0);border-radius:999px}
+.score-note{grid-column:1/-1;color:var(--ar-ink-soft);font-size:12.5px;margin-top:-2px;padding-left:0}
+.total-row{margin-top:14px;padding-top:14px;border-top:2px solid var(--ar-navy);display:flex;justify-content:space-between;align-items:center}
+.total-row .t{font-family:var(--ar-font-head);font-weight:700;color:var(--ar-navy);font-size:15px}
+.total-row .tv{font-family:var(--ar-font-head);font-weight:800;color:var(--ar-navy);font-size:24px}
+
+/* Funnel */
+.funnel-row{display:grid;grid-template-columns:1fr 56px;align-items:center;gap:14px;margin:9px 0}
+.fbar{height:38px;border-radius:9px;display:flex;align-items:center;padding-left:14px;color:#fff;font-weight:600;font-size:13.5px;background:linear-gradient(90deg,var(--ar-navy-900),var(--ar-teal-deep))}
+.fcount{font-family:var(--ar-font-head);font-weight:800;color:var(--ar-navy);font-size:20px;text-align:right}
+.fnote{font-size:12px;color:var(--ar-ink-soft);margin-top:-4px;margin-bottom:6px}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--ar-navy);color:#fff;text-align:left;padding:10px 11px;font-family:var(--ar-font-head);font-weight:600;font-size:12px;letter-spacing:.3px}
+tbody td{padding:9px 11px;border-bottom:1px solid var(--ar-tint-200);vertical-align:top}
+tbody tr:nth-child(even){background:var(--ar-tint-100)}
+tbody tr.icp td:first-child{box-shadow:inset 3px 0 0 var(--ar-teal)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.p-high{background:#e3f5ec;color:#137a49} .p-med{background:#fbf0d4;color:#9a7000} .p-low{background:#f7e0e0;color:#a83434}
+.p-p0{background:#e7eefb;color:#1f4f9c} .p-p1{background:#eef3f8;color:#4a5a6a} .p-strat{background:#efeafa;color:#5a40a8}
+.tier{font-weight:600;color:var(--ar-navy)}
+
+/* Relevance chips */
+.rel{display:grid;grid-template-columns:1fr;gap:12px}
+.rel-item{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--ar-tint-200)}
+.rel-item:last-child{border-bottom:0}
+.rel-tag{font-family:var(--ar-font-head);font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.d-g{background:var(--ar-invest)}.d-y{background:var(--ar-consider)}.d-r{background:var(--ar-pass)}
+.rel-item p{margin:0;font-size:13px;color:var(--ar-ink)}
+
+/* ROI */
+.roi-card{border:1px solid var(--ar-tint-200);border-radius:12px;padding:16px;background:#fff}
+.roi-card h4{font-size:14px;color:var(--ar-navy);margin-bottom:4px}
+.roi-card .tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--ar-ink-soft)}
+.roi-card .big{font-family:var(--ar-font-head);font-weight:800;font-size:26px;color:var(--ar-navy);margin:8px 0 2px}
+.roi-card ul{margin:8px 0 0;padding-left:16px;font-size:12.5px;color:var(--ar-ink-soft)}
+.assume{font-size:12px;color:var(--ar-ink-soft);background:var(--ar-tint-100);border-left:3px solid var(--ar-teal);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:14px}
+
+/* Final rec */
+.final{background:linear-gradient(120deg,#013E75,#024F94);color:#fff;border-radius:var(--ar-radius);padding:26px}
+.final h3{color:#fff;font-size:20px}
+.final .rbadge{display:inline-block;background:var(--ar-consider);color:#fff;font-family:var(--ar-font-head);font-weight:800;padding:7px 18px;border-radius:999px;font-size:15px;letter-spacing:.5px;margin:10px 0 16px}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+@media(max-width:680px){.final-grid{grid-template-columns:1fr}}
+.final-grid h4{color:var(--ar-cyan);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.final-grid ul{margin:0;padding-left:18px;font-size:13.5px}.final-grid li{margin-bottom:6px}
+.final-foot{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:22px;font-size:13px}
+.final-foot b{color:var(--ar-cyan)}
+
+/* Footer */
+.footer{background:linear-gradient(120deg,#013E75,#024F94);color:#fff;margin-top:40px;padding:22px 0;position:relative;overflow:hidden}
+.footer .wave{position:absolute;left:-40px;top:-60px;width:380px;height:160px;background:rgba(64,200,192,.10);transform:skewY(-7deg);border-radius:50px}
+.footer .wrap{padding-bottom:0;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;flex-wrap:wrap;gap:10px}
+.footer small{color:rgba(255,255,255,.7);font-size:11.5px}
+/* Score legend / gauge */
+.legend-intro{font-size:14px;color:var(--ar-ink-soft);margin:0 0 18px}
+.gauge{position:relative;margin:34px 0 10px}
+.gauge-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.gseg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--ar-font-head);font-weight:700;font-size:12.5px;letter-spacing:.4px}
+.gseg-pass{background:linear-gradient(135deg,#d24545,#b83a3a)}
+.gseg-consider{background:linear-gradient(135deg,#E0A100,#c98e00)}
+.gseg-invest{background:linear-gradient(135deg,#1E9E63,#178453)}
+.gauge-ticks{display:flex;margin-top:6px;font-size:11px;color:var(--ar-ink-soft);font-weight:600;position:relative;height:16px}
+.gtick{position:absolute;transform:translateX(-50%)}
+.marker{position:absolute;top:-30px;transform:translateX(-50%);text-align:center;z-index:3}
+.marker .flag{background:var(--ar-navy);color:#fff;font-family:var(--ar-font-head);font-weight:800;font-size:13px;padding:4px 11px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 10px rgba(2,79,148,.3)}
+.marker .needle{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--ar-navy);margin:0 auto;margin-top:1px}
+.marker .stem{width:2px;height:38px;background:var(--ar-navy);margin:0 auto;opacity:.55}
+.legend-key{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+@media(max-width:680px){.legend-key{grid-template-columns:1fr}}
+.lk{border:1px solid var(--ar-tint-200);border-radius:12px;padding:14px;background:#fff;border-top:4px solid}
+.lk.bad{border-top-color:var(--ar-pass)}.lk.neu{border-top-color:var(--ar-consider)}.lk.good{border-top-color:var(--ar-invest)}
+.lk .lk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.lk .lk-name{font-family:var(--ar-font-head);font-weight:800;font-size:15px}
+.lk.bad .lk-name{color:var(--ar-pass)}.lk.neu .lk-name{color:#9a7000}.lk.good .lk-name{color:var(--ar-invest)}
+.lk .lk-range{font-family:var(--ar-font-head);font-weight:700;font-size:12px;color:var(--ar-ink-soft)}
+.lk p{margin:0;font-size:12.5px;color:var(--ar-ink)}
+.lead-in{font-size:14.5px;color:var(--ar-ink);margin-bottom:14px}
+.lead-in b{color:var(--ar-navy)}
+.note{font-size:12px;color:var(--ar-ink-soft);margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wave"></div><div class="wave2"></div>
+  <div class="wrap">
+    <div class="mast-top">
+      <span class="ar-logo ar-logo--light">AI RUDD<span class="ar-e">E</span>R</span>
+      <span class="mast-tag">Event Opportunity Evaluation</span>
+    </div>
+    <h1 class="mast-title">BFSI Singapore 2026</h1>
+    <div class="mast-sub">Sponsorship Investment Assessment</div>
+    <div class="mast-meta">
+      <span>Singapore</span><span>BFSI focus</span><span>In person</span>
+      <span>USD 6,000 sponsorship</span><span>7 passes, 7 guaranteed meetings</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 0. SCORE LEGEND -->
+<section class="section" id="legend" style="margin-top:30px">
+  <div class="eyebrow">How to read the score</div>
+  <h2 class="sec-title">Investment Scoring Key</h2>
+  <div class="card">
+    <p class="legend-intro">Every event is scored from 1.0 to 5.0 on six weighted factors. The total maps to one of three decision bands. This event scored <b style="color:var(--ar-navy)">3.8 / 5.0</b>, which sits at the top of the Consider band, just below the Invest line.</p>
+    <div class="gauge">
+      <div class="marker" style="left:76%">
+        <div class="flag">This event: 3.8</div>
+        <div class="stem"></div>
+        <div class="needle"></div>
+      </div>
+      <div class="gauge-bar">
+        <div class="gseg gseg-pass" style="width:60%">PASS</div>
+        <div class="gseg gseg-consider" style="width:20%">CONSIDER</div>
+        <div class="gseg gseg-invest" style="width:20%">INVEST</div>
+      </div>
+      <div class="gauge-ticks">
+        <span class="gtick" style="left:0%">1.0</span>
+        <span class="gtick" style="left:60%">3.0</span>
+        <span class="gtick" style="left:80%">4.0</span>
+        <span class="gtick" style="left:100%">5.0</span>
+      </div>
+    </div>
+    <div class="legend-key">
+      <div class="lk bad">
+        <div class="lk-head"><span class="lk-name">Pass</span><span class="lk-range">below 3.0</span></div>
+        <p>Weak fit. Few or no target accounts, low decision maker relevance, poor industry fit, or insufficient commercial value. Do not invest unless there is a clear strategic reason.</p>
+      </div>
+      <div class="lk neu">
+        <div class="lk-head"><span class="lk-name">Consider</span><span class="lk-range">3.0 to 3.9</span></div>
+        <p>Moderate fit. Real opportunity and some strong accounts or lookalikes, but with meaningful uncertainty, a persona gap, or unproven ROI. Worth doing if the key risk can be managed.</p>
+      </div>
+      <div class="lk good">
+        <div class="lk-head"><span class="lk-name">Invest</span><span class="lk-range">4.0 to 5.0</span></div>
+        <p>Strong fit. Strong confirmed target presence, relevant senior decision makers, clear industry and use case alignment, and acceptable cost. Proceed with confidence.</p>
+      </div>
+    </div>
+    <p class="note">Reading 3.8: a strong event held back by one factor, the audience is senior but skews to IT and security rather than the CX and collections personas that buy voice AI. Because the 7 meetings are guaranteed and can be pre selected, that single risk is controllable, which is why this event tips toward Invest in practice.</p>
+  </div>
+</section>
+
+<!-- 1. DECISION DASHBOARD -->
+<section class="section" id="dashboard">
+  <div class="eyebrow">Investment Decision</div>
+  <h2 class="sec-title">Decision Dashboard</h2>
+  <div class="card">
+    <div class="decision">
+      <div class="badge-big bg-consider">
+        <span class="lab">Recommendation</span>
+        <span class="val">CONSIDER</span>
+        <span class="score">3.8 / 5.0</span>
+      </div>
+      <div>
+        <p class="rationale">A <strong>high target density, persona mismatched</strong> event: 11 of AI Rudder's Singapore target logos are present (every major local retail bank), but the room is built of <strong>IT, security and infrastructure</strong> leaders, not the CX, contact center and collections owners who buy voice AI. At USD 6,000 with 7 guaranteed meetings, the downside is capped and the access is excellent, so this tips to <strong>Invest</strong> if, and only if, the guaranteed meetings are pre booked with the AI, digital and data leaders who are present.</p>
+        <span class="conf-pill">Recommendation confidence: Medium</span>
+        <span class="conf-pill">Human review: Yes</span>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="kpi"><div class="num">230</div><div class="lab">Companies reviewed (615 contacts)</div></div>
+      <div class="kpi"><div class="num">11</div><div class="lab">Confirmed target account matches</div></div>
+      <div class="kpi"><div class="num">~12</div><div class="lab">Strong retail BFSI lookalikes</div></div>
+      <div class="kpi"><div class="num">31</div><div class="lab">Directly relevant KDMs (AI / digital / CX)</div></div>
+    </div>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="kpi"><div class="num">154</div><div class="lab">Contacts at the 11 target accounts</div></div>
+      <div class="kpi"><div class="num">308</div><div class="lab">Tech leadership contacts (influencers)</div></div>
+      <div class="kpi"><div class="num">1</div><div class="lab">Dedicated CX / collections persona</div></div>
+      <div class="kpi"><div class="num">14</div><div class="lab">High priority opportunities shortlisted</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SCORE BREAKDOWN -->
+<section class="section" id="score">
+  <div class="eyebrow">Why this score</div>
+  <h2 class="sec-title">Investment Decision Score Breakdown</h2>
+  <div class="card">
+    <div class="score-row"><div class="f">Confirmed target account presence<small>Weight 30%</small></div><div class="s">4.5</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="score-note">All 11 banking target logos present, including DBS, OCBC, UOB, Standard Chartered, HSBC, GXS, Trust, Maybank, CIMB, MariBank, Hong Leong Finance. Fintech, logistics, telco and BPO targets are absent, as expected for a banking event.</div></div>
+    <div class="score-row"><div class="f">P0 / P1 industry fit<small>Weight 20%</small></div><div class="s">4.5</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="score-note">Roughly 95% of the audience is BFSI, the top P0 industry. Pulled slightly down because much of the room is institutional, investment and private banking plus asset management, where voice AI use cases land less cleanly than in retail BFSI.</div></div>
+    <div class="score-row"><div class="f">KDM seniority and relevance<small>Weight 20%</small></div><div class="s">2.5</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="score-note">Seniority is very high (CIO, CTO, CDO, Head of AI in volume), but persona relevance is low. Only 31 of 615 contacts sit in AI, digital or CX roles. The single most relevant persona, contact center and collections, is almost absent (1 contact).</div></div>
+    <div class="score-row"><div class="f">Use case relevance<small>Weight 15%</small></div><div class="s">2.5</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="score-note">The event is an IT, security and technology forum, not a CX or customer operations event. AI Rudder's voice AI (collections, contact center, customer engagement) lands with operations owners, who are not the core audience here. Tech leaders influence AI adoption but rarely own the use case.</div></div>
+    <div class="score-row"><div class="f">Sponsorship or networking value<small>Weight 10%</small></div><div class="s">4.5</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="score-note">USD 6,000 for 7 passes and 7 guaranteed meetings, against a room holding every major Singapore retail bank and 600 plus senior BFSI contacts, is exceptional value. Guaranteed meetings let AI Rudder choose who to meet, which de risks the persona gap.</div></div>
+    <div class="score-row"><div class="f">Data confidence<small>Weight 5%</small></div><div class="s">5.0</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="score-note">Company, contact name and job title are present for all 615 rows. Target matching is clean and deterministic. No fabricated fields.</div></div>
+    <div class="total-row"><span class="t">Weighted total</span><span class="tv">3.8 / 5.0</span></div>
+    <p class="note">Scoring guide: Invest 4.0 to 5.0, Consider 3.0 to 3.9, Pass below 3.0. The score sits just under the Invest line. The one factor holding it back, persona and use case fit, is also the one most controllable through guaranteed meeting targeting.</p>
+  </div>
+</section>
+
+<!-- 3. EXECUTIVE SUMMARY -->
+<section class="section" id="summary">
+  <div class="eyebrow">The short version</div>
+  <h2 class="sec-title">Executive Summary</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h4 style="color:var(--ar-navy);margin-bottom:8px">What is strong</h4>
+      <p style="font-size:13.5px;margin:0">Best in class target density. Every confirmed Singapore banking logo is in the room, with 154 contacts across the 11. The audience is almost entirely BFSI, AI Rudder's top P0 industry. Named warm contacts appear, including Trust Bank's CTO Srinivas Patil, already logged as actively interested in conversational AI. The economics are hard to beat: 7 guaranteed meetings for USD 6,000.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--ar-navy);margin-bottom:8px">What is the catch</h4>
+      <p style="font-size:13.5px;margin:0">This is a technology and security conference. 308 contacts are IT leadership and 115 are security, risk or audit. Only 31 sit in the AI, digital or CX roles that AI Rudder sells into, and just 1 is a dedicated contact center or collections owner. Without deliberate meeting targeting, the 7 meetings could be spent on infrastructure and CISO personas with no near term voice AI use case.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <p class="lead-in" style="margin:0"><b>Net read:</b> Treat this as a senior relationship and AI champion play inside named target banks, not a contact center lead generation event. The value is the chance to put AI Rudder in front of CDO, CTO and Head of AI personas at DBS, UOB, HSBC, Standard Chartered, GXS and Trust, who can sponsor voice AI internally. Lock the meeting list to those names before committing.</p>
+  </div>
+</section>
+
+<!-- 4. ACCOUNT QUALITY FUNNEL -->
+<section class="section" id="funnel">
+  <div class="eyebrow">Audience to opportunity</div>
+  <h2 class="sec-title">Account Quality Funnel</h2>
+  <div class="card">
+    <div class="funnel-row"><div class="fbar" style="width:100%">Event companies reviewed</div><div class="fcount">230</div></div>
+    <p class="fnote">615 contacts across roughly 230 unique organizations after collapsing entity and branch variants.</p>
+    <div class="funnel-row"><div class="fbar" style="width:62%">Strong P0 / P1 lookalikes</div><div class="fcount">~12</div></div>
+    <p class="fnote">Retail facing BFSI not on the target list: Income, Great Eastern, FWD, Singlife, Prudential, AIA, Etiqa, Allianz, NETS and similar.</p>
+    <div class="funnel-row"><div class="fbar" style="width:48%">Confirmed target accounts</div><div class="fcount">11</div></div>
+    <p class="fnote">154 contacts. Every major Singapore banking logo on the target list is present.</p>
+    <div class="funnel-row"><div class="fbar" style="width:30%">Relevant KDMs identified</div><div class="fcount">31</div></div>
+    <p class="fnote">AI, digital, data and CX leaders across the whole event. A deeper bench of 308 tech leaders sits behind them as influencers.</p>
+    <div class="funnel-row"><div class="fbar" style="width:18%">High priority opportunities</div><div class="fcount">14</div></div>
+    <p class="fnote">Distinct use case opportunities shortlisted, prioritizing confirmed target accounts first.</p>
+  </div>
+</section>
+
+<!-- 5. ICP MATCH SUMMARY -->
+<section class="section" id="icp">
+  <div class="eyebrow">Confirmed matches</div>
+  <h2 class="sec-title">ICP Match Summary</h2>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th>No</th><th>Event company</th><th>Matched target account</th><th>Match type</th><th>Confidence</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr class="icp"><td>1</td><td>Standard Chartered Bank</td><td>Standard Chartered</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>53 contacts, the single largest delegation. Internal account priority P1.</td></tr>
+        <tr class="icp"><td>2</td><td>UOB / United Overseas Bank</td><td>UOB</td><td>Alias</td><td><span class="pill p-high">High</span></td><td>26 to 27 contacts across three name spellings. Existing customer, expansion play.</td></tr>
+        <tr class="icp"><td>3</td><td>DBS Bank</td><td>DBS Bank</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>16 contacts. Hardest to penetrate per internal notes, but strong AI bench present.</td></tr>
+        <tr class="icp"><td>4</td><td>HSBC</td><td>HSBC</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>11 contacts including Chief Digital, Data and Innovation Officer.</td></tr>
+        <tr class="icp"><td>5</td><td>OCBC Bank</td><td>OCBC Bank</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>11 to 12 contacts. Prior QA demo to call center team, collections remains open.</td></tr>
+        <tr class="icp"><td>6</td><td>Maybank</td><td>Maybank</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>10 contacts. CIO Singapore and EVP Head of Data Assets present.</td></tr>
+        <tr class="icp"><td>7</td><td>GXS / GXS Bank</td><td>GXS Bank</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>9 contacts. Existing customer, collections team currently using a competitor.</td></tr>
+        <tr class="icp"><td>8</td><td>Trust Bank</td><td>Trust Bank</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>5 contacts. CTO Srinivas Patil logged as actively interested in conversational AI.</td></tr>
+        <tr class="icp"><td>9</td><td>CIMB / CIMB Singapore</td><td>CIMB</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>5 contacts including Head of Digital Solution Development.</td></tr>
+        <tr class="icp"><td>10</td><td>MariBank / Mari Bank</td><td>MariBank</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>4 contacts. CTO present, otherwise IT operations and security.</td></tr>
+        <tr class="icp"><td>11</td><td>Hong Leong Finance</td><td>Hong Leong Finance</td><td>Exact</td><td><span class="pill p-high">High</span></td><td>2 contacts, both IT. MY team currently engaging per internal notes.</td></tr>
+        <tr><td>12</td><td>GXBank</td><td>GXS Bank (?)</td><td>Possible</td><td><span class="pill p-med">Medium</span></td><td>Likely GX Bank Berhad, the Malaysia entity, not the Singapore GXS. Verify before counting as SG target.</td></tr>
+        <tr><td>13</td><td>HL Bank Singapore</td><td>Hong Leong Finance (?)</td><td>Possible</td><td><span class="pill p-med">Medium</span></td><td>Hong Leong Bank Singapore branch, related group but a distinct entity from the listed finance company. Human review.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Match logic: legal suffix and branch variants normalized before matching. GXBank and HL Bank flagged as possible matches pending human verification of entity and country.</p>
+</section>
+
+<!-- 6. INDUSTRY LOOKALIKE SUMMARY -->
+<section class="section" id="lookalikes">
+  <div class="eyebrow">Beyond the target list</div>
+  <h2 class="sec-title">Industry Lookalike Summary</h2>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th>No</th><th>Company</th><th>Industry</th><th>ICP tier</th><th>Why it is a lookalike</th><th>Priority</th><th>Confidence</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Income Insurance</td><td>Insurance, retail</td><td class="tier">P0 Global</td><td>Large Singapore retail insurer with mass policyholder base. Chief Digital Officer and CTO present.</td><td><span class="pill p-high">High</span></td><td><span class="pill p-high">High</span></td></tr>
+        <tr><td>2</td><td>Great Eastern</td><td>Insurance, retail</td><td class="tier">P0 Global</td><td>Major regional life insurer, strong retail engagement and claims use cases. VP Digital Strategy and Transformation present.</td><td><span class="pill p-high">High</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>3</td><td>FWD Insurance</td><td>Insurance, retail</td><td class="tier">P0 Global</td><td>Digital first insurer, natural fit for automated customer engagement. CTO present.</td><td><span class="pill p-high">High</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>4</td><td>Prudential</td><td>Insurance, retail</td><td class="tier">P0 Global</td><td>16 contacts including Head of AI Lab and SVP Digital Core Systems. Heavy retail base.</td><td><span class="pill p-high">High</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>5</td><td>NETS</td><td>Payments, fintech</td><td class="tier">P0 Global</td><td>National payments operator with consumer and merchant base. Group CIO present.</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>6</td><td>Singlife</td><td>Insurance, retail</td><td class="tier">P0 Global</td><td>Digital insurer, retail engagement and onboarding use cases. CTO present.</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>7</td><td>AIA</td><td>Insurance, retail</td><td class="tier">P0 Global</td><td>Large pan Asia life insurer. Strong industry fit, contacts skew to technology and risk.</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>8</td><td>Chubb, Allianz, Etiqa, China Taiping, Tokio Marine</td><td>Insurance</td><td class="tier">P0 Global</td><td>Cluster of insurers in the room. Industry fit is clear, retail engagement potential varies by entity.</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-low">Low</span></td></tr>
+        <tr><td>9</td><td>Citi, Deutsche Bank, BNP Paribas, JPMorgan, UBS, Credit Suisse, ANZ and similar</td><td>Banking, institutional</td><td class="tier">P0 Global</td><td>Large foreign bank delegations. P0 by industry, but corporate, investment and private banking with limited retail collections or contact center use case.</td><td><span class="pill p-low">Low</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>10</td><td>GIC, BlackRock, Capital Group, Eastspring, Fullerton</td><td>Asset management</td><td class="tier">Non-ICP</td><td>Institutional investors. BFSI adjacent but outside AI Rudder's voice AI use cases.</td><td><span class="pill p-low">Low</span></td><td><span class="pill p-med">Medium</span></td></tr>
+        <tr><td>11</td><td>Monetary Authority of Singapore (MAS)</td><td>Regulator</td><td class="tier"><span class="pill p-strat">Strategic</span></td><td>Not a sales target. Strategic to be visible to the regulator at an AI in finance forum.</td><td><span class="pill p-low">Low</span></td><td><span class="pill p-high">High</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Industry classification uses general knowledge of each organization and is grounded in the company names in the uploaded file. No contacts or matches were invented.</p>
+</section>
+
+<!-- 7. EVENT RELEVANCE -->
+<section class="section" id="relevance">
+  <div class="eyebrow">Fit assessment</div>
+  <h2 class="sec-title">Event Relevance Analysis</h2>
+  <div class="card">
+    <div class="rel">
+      <div class="rel-item"><div class="rel-tag"><span class="dot d-g"></span>Industry relevance</div><p><b>Strong.</b> About 95% of the audience is BFSI, AI Rudder's top P0 industry, and every major Singapore retail bank target is present.</p></div>
+      <div class="rel-item"><div class="rel-tag"><span class="dot d-g"></span>Account density</div><p><b>Strong.</b> 11 confirmed target logos and roughly 12 strong retail BFSI lookalikes in one room. Rare concentration of named accounts.</p></div>
+      <div class="rel-item"><div class="rel-tag"><span class="dot d-g"></span>Seniority</div><p><b>Strong.</b> Heavy C level and Head level presence: CIO, CTO, CDO, Chief Data Officer and Head of AI across the target banks.</p></div>
+      <div class="rel-item"><div class="rel-tag"><span class="dot d-y"></span>Persona and KDM relevance</div><p><b>Moderate to weak.</b> Only 31 of 615 contacts hold AI, digital or CX roles. The buying personas for voice AI, contact center and collections, are almost entirely absent.</p></div>
+      <div class="rel-item"><div class="rel-tag"><span class="dot d-r"></span>Use case relevance</div><p><b>Weak.</b> This is a technology, security and infrastructure agenda. The direct owners of AI Rudder's use cases are not the core attendee. Tech leaders influence but rarely own these projects.</p></div>
+      <div class="rel-item"><div class="rel-tag"><span class="dot d-g"></span>Sponsorship and networking value</div><p><b>Strong.</b> 7 guaranteed meetings at USD 6,000 against this account list is high value, and meeting selection is controllable.</p></div>
+      <div class="rel-item"><div class="rel-tag"><span class="dot d-g"></span>Data completeness</div><p><b>Strong.</b> Full company, name and title for all 615 contacts. High confidence matching.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ROI -->
+<section class="section" id="roi">
+  <div class="eyebrow">If we proceed</div>
+  <h2 class="sec-title">Investment and ROI Analysis</h2>
+  <div class="card">
+    <div class="grid g3" style="margin-bottom:4px">
+      <div class="roi-card"><span class="tag">Conservative</span><h4>Persona gap bites</h4><div class="big">1 to 2</div><span style="font-size:12px;color:var(--ar-ink-soft)">SQLs</span><ul><li>10 meetings total</li><li>~15% to SQL</li><li>Pipeline ~ USD 120k</li><li>Cost per SQL ~ USD 4,000</li></ul></div>
+      <div class="roi-card"><span class="tag">Base</span><h4>Targeted meetings</h4><div class="big">~3</div><span style="font-size:12px;color:var(--ar-ink-soft)">SQLs</span><ul><li>12 meetings total</li><li>~25% to SQL</li><li>Pipeline ~ USD 240k</li><li>Cost per SQL ~ USD 2,000</li></ul></div>
+      <div class="roi-card"><span class="tag">Upside</span><h4>Champions activated</h4><div class="big">~6</div><span style="font-size:12px;color:var(--ar-ink-soft)">SQLs</span><ul><li>15 meetings total</li><li>~40% to SQL</li><li>Pipeline ~ USD 480k</li><li>Cost per SQL ~ USD 1,000</li></ul></div>
+    </div>
+    <div class="assume"><b>Assumptions, not guarantees.</b> 7 guaranteed meetings plus 3 to 8 opportunistic meetings from 7 passes. Blended new logo ACV assumed at roughly USD 80k per year, a conservative midpoint given the target list shows the large Singapore banks at 50k to 100k MRR and mid accounts at 5k to 50k MRR. SQL conversion rates are planning assumptions, not historical benchmarks. No historical event performance data was provided, so no predictive model or causal uplift was applied. Even the conservative case returns pipeline well above the USD 6,000 cost, so the financial risk is low and bounded.</div>
+  </div>
+</section>
+
+<!-- 9. RISKS -->
+<section class="section" id="risks">
+  <div class="eyebrow">What could go wrong</div>
+  <h2 class="sec-title">Key Risks and Gaps</h2>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th>Risk or gap</th><th>Impact</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Audience persona mismatch. Room is IT and security, not CX or collections.</td><td><span class="pill p-high">High</span></td><td>Pre book the 7 guaranteed meetings with named AI, digital and data leaders. Do not let the organizer assign default IT contacts.</td></tr>
+        <tr><td>Meetings spent on influencers who do not own the use case.</td><td><span class="pill p-med">Medium</span></td><td>Brief the team to position AI Rudder as an AI adoption enabler and ask each tech leader for a warm intro to their CX or collections counterpart.</td></tr>
+        <tr><td>Largest delegations are institutional and foreign banks with weak retail use cases.</td><td><span class="pill p-med">Medium</span></td><td>Prioritize retail banks and digital banks (DBS, UOB, GXS, Trust, Maybank) over corporate or private banking contacts.</td></tr>
+        <tr><td>GXBank and HL Bank entity and country ambiguity.</td><td><span class="pill p-low">Low</span></td><td>Verify whether these are Singapore entities before treating as confirmed SG targets.</td></tr>
+        <tr><td>No historical event ROI data to calibrate conversion.</td><td><span class="pill p-low">Low</span></td><td>Track meetings, MQLs and SQLs from this event to calibrate the next BFSI evaluation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 10. OPPORTUNITY SHORTLIST -->
+<section class="section" id="shortlist">
+  <div class="eyebrow">Where to spend the meetings</div>
+  <h2 class="sec-title">Opportunity Shortlist</h2>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th>No</th><th>Account</th><th>Tier</th><th>Opportunity / use case</th><th>PIC</th><th>Alternative PIC</th><th>Priority</th><th>Conf.</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr class="icp"><td>1</td><td>Trust Bank</td><td class="tier">Target</td><td>Conversational AI for customer service and collections</td><td>Srinivas Patil, CTO</td><td>Nitin Bhargava, Chief Data and Analytics Officer</td><td><span class="pill p-high">High</span></td><td><span class="pill p-high">High</span></td><td>CTO already logged as actively interested in conversational AI. Warmest entry point at the event.</td></tr>
+        <tr class="icp"><td>2</td><td>GXS Bank</td><td class="tier">Target</td><td>Collections automation, displace incumbent</td><td>Geraldine Wong, Chief Data Officer</td><td>Rajat Malhotra, CTO</td><td><span class="pill p-high">High</span></td><td><span class="pill p-high">High</span></td><td>Existing customer. Collections team is using a competitor, clear expansion and displacement angle.</td></tr>
+        <tr class="icp"><td>3</td><td>UOB</td><td class="tier">Target</td><td>Digital banking customer engagement</td><td>Juan Jose Cebrian, Head of Digital Banking Technology</td><td>Deepak Mathur, ED Group Technology and Operations</td><td><span class="pill p-high">High</span></td><td><span class="pill p-high">High</span></td><td>Existing customer with active engagement. Digital banking lead is an ideal expansion sponsor.</td></tr>
+        <tr class="icp"><td>4</td><td>Standard Chartered</td><td class="tier">Target</td><td>Cash collections and liquidity automation</td><td>Bhaskar Elumalai, Head of Business Solutions, Cash and Collections</td><td>Gaurav Nagpal, Head of AI/ML and Data Science</td><td><span class="pill p-high">High</span></td><td><span class="pill p-med">Medium</span></td><td>Rare collections owner in the room. Largest delegation, 53 contacts, gives multiple entry points.</td></tr>
+        <tr class="icp"><td>5</td><td>Standard Chartered</td><td class="tier">Target</td><td>Contact center and client service automation</td><td>Gong Zheng Yu, Head IT Service Operations, Client Service</td><td>Venkat Raghavan, CIO Cash</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td><td>Second distinct opportunity at the same logo, client service operations angle.</td></tr>
+        <tr class="icp"><td>6</td><td>HSBC</td><td class="tier">Target</td><td>Customer engagement, digital and AI adoption</td><td>Zhu Kuang Lee, Chief Digital, Data and Innovation Officer</td><td>Prakash Gedam, Platform CTO, Core Banking PB and Wealth</td><td><span class="pill p-high">High</span></td><td><span class="pill p-med">Medium</span></td><td>CDDIO is a near perfect AI adoption sponsor persona at a target logo.</td></tr>
+        <tr class="icp"><td>7</td><td>DBS Bank</td><td class="tier">Target</td><td>Customer engagement and intelligent banking</td><td>David Beck Henningson, Regional Head of AI/ML Industrialization</td><td>Sameer Gupta, Head of Data Analytics and Intelligent Banking</td><td><span class="pill p-high">High</span></td><td><span class="pill p-med">Medium</span></td><td>Hard account, but the AI/ML and analytics leaders are the right doors to AI adoption.</td></tr>
+        <tr class="icp"><td>8</td><td>DBS Bank</td><td class="tier">Target</td><td>Collections and recovery automation</td><td>Sameer Gupta, Head of Data Analytics and Intelligent Banking</td><td>Helsinki Denver, CIO</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-low">Low</span></td><td>Second use case at DBS. Collections owner not present, route through data and CIO leadership.</td></tr>
+        <tr class="icp"><td>9</td><td>OCBC Bank</td><td class="tier">Target</td><td>Contact center QA and collections, reopen</td><td>Chin Lok Ang, MD Group Engineering, Trade and Payments</td><td>Ban Horng Tan, Head of Data Platform Solutions</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td><td>Prior QA demo to call center stalled. Collections flagged as high potential in internal notes.</td></tr>
+        <tr class="icp"><td>10</td><td>Maybank</td><td class="tier">Target</td><td>Customer engagement, Singapore retail</td><td>Patrick Yap, CIO Maybank Singapore</td><td>Senthil P, EVP Head of Data Assets</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td><td>Local CIO present, viable entry to Singapore retail engagement use cases.</td></tr>
+        <tr class="icp"><td>11</td><td>CIMB</td><td class="tier">Target</td><td>Digital customer solutions</td><td>Lily W., Head of Digital Solution Development</td><td>Hoon Kim, Head of IT</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td><td>Digital solutions lead is a relevant builder persona for engagement use cases.</td></tr>
+        <tr class="icp"><td>12</td><td>MariBank</td><td class="tier">Target</td><td>Digital onboarding and collections</td><td>Lei Lei, CTO</td><td>Not available</td><td><span class="pill p-low">Low</span></td><td><span class="pill p-low">Low</span></td><td>Only the CTO is a relevant persona, remaining contacts are IT operations and security.</td></tr>
+        <tr><td>13</td><td>Income Insurance</td><td class="tier">P0 lookalike</td><td>Policyholder engagement and claims</td><td>Peter Tay, Chief Digital Officer</td><td>Chen Boon Khing, CTO</td><td><span class="pill p-high">High</span></td><td><span class="pill p-med">Medium</span></td><td>Strongest non target lookalike. Retail insurer with CDO present, clean engagement use case.</td></tr>
+        <tr><td>14</td><td>Great Eastern</td><td class="tier">P0 lookalike</td><td>Customer engagement and retention</td><td>Debra Foo, VP Digital Strategy and Transformation</td><td>Not available</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td><td>Major retail life insurer, digital transformation owner present as the relevant door.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">All PIC names are taken directly from the uploaded attendee list and ranked by AI Rudder's KDM seniority and relevance hierarchy. Where no relevant senior contact is present, the field reads Not available. No names, titles or reporting lines were invented.</p>
+</section>
+
+<!-- 11. FINAL RECOMMENDATION -->
+<section class="section" id="final">
+  <div class="eyebrow">Decision</div>
+  <h2 class="sec-title">Final Recommendation</h2>
+  <div class="final">
+    <span class="rbadge">CONSIDER, tips to INVEST with targeted meetings</span>
+    <div class="final-grid">
+      <div>
+        <h4>Three reasons to proceed</h4>
+        <ul>
+          <li>Every major Singapore retail bank target is in the room, 11 confirmed logos and 154 contacts, a density that is hard to reach any other way.</li>
+          <li>Senior AI, digital and data leaders are present at the exact target banks AI Rudder wants to convert, including a warm CTO at Trust Bank.</li>
+          <li>USD 6,000 for 7 guaranteed meetings caps the downside and beats the conservative ROI case comfortably.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Risks and the one condition</h4>
+        <ul>
+          <li>The audience is an IT and security crowd, not CX or collections owners, so unmanaged meetings will underperform.</li>
+          <li>Largest delegations are institutional and foreign banks with weak retail use cases.</li>
+          <li><b>Condition:</b> commit only if the 7 guaranteed meetings can be pre booked with the shortlist personas above, not organizer assigned defaults.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="final-foot">
+      <span>Suggested next action: <b>Confirm meeting pre selection rights, then lock the shortlist 1 to 8.</b></span>
+      <span>Recommendation confidence: <b>Medium</b></span>
+      <span>Human review needed: <b>Yes</b></span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wave"></div>
+  <div class="wrap">
+    <span class="ar-logo ar-logo--light">AI RUDD<span class="ar-e">E</span>R</span>
+    <small>Confidential, internal use only. Generated from the AI Rudder Event Opportunity Evaluation workflow. All projections are estimates, not guarantees.</small>
+  </div>
+</footer>
+
+</body>
+</html>
